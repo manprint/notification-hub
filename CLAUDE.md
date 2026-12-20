@@ -34,7 +34,7 @@ make gates          # fmt-check + lint + types + test + test-deploy — run befo
 
 Single test file/case: `cd backend && pytest tests/unit/path/to/test_x.py::test_name -q`
 
-Backend venv must be Python 3.12 (a venv built with a newer Python breaks deps).
+Backend venv must be Python 3.14 (the version the images run; ruff and mypy target it).
 
 Frontend:
 
@@ -119,7 +119,7 @@ Frontend (`frontend/src/`):
 
 ## Conventions
 
-- Python 3.12, Ruff-formatted, 100-char lines, type hints required (mypy strict-optional,
+- Python 3.14, Ruff-formatted, 100-char lines, type hints required (mypy strict-optional,
   `disallow_untyped_defs`).
 - Async (`async def`/`AsyncSession`) for FastAPI/API-facing DB paths; sync SQLAlchemy sessions only
   for Celery maintenance tasks.

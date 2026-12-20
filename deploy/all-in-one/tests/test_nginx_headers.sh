@@ -7,7 +7,7 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TEMPLATE="${HERE}/../config/nginx.conf"
-IMAGE="${IMAGE:-nginx:alpine}"
+IMAGE="${IMAGE:-nginx:1.30-alpine}"
 NAME="nh-aio-nginx-check-$$"
 TMP="$(mktemp -d)"
 trap 'docker rm -f "${NAME}" >/dev/null 2>&1 || true; rm -rf "${TMP}"' EXIT

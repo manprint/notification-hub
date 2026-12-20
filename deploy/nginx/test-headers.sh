@@ -6,7 +6,7 @@
 set -euo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
-IMAGE="${IMAGE:-nginx:alpine}"
+IMAGE="${IMAGE:-nginx:1.30-alpine}"
 NAME="nh-nginx-check-$$"
 TMP="$(mktemp -d)"
 trap 'docker rm -f "${NAME}" >/dev/null 2>&1 || true; rm -rf "${TMP}"' EXIT

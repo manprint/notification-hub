@@ -40,7 +40,7 @@ services:
     networks: [notifyhub-test]
 
   redis-test:
-    image: redis:7-alpine
+    image: redis:8-alpine
     command: ["redis-server", "--save", "", "--appendonly", "no"]
     ports:
       - "127.0.0.1:6380:6379"

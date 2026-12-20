@@ -23,4 +23,4 @@ class User(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     status: Mapped[UserStatus] = mapped_column(user_status_type, nullable=False)
     last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
-    tenant: Mapped["Tenant"] = relationship(back_populates="users", lazy="raise")
+    tenant: Mapped[Tenant] = relationship(back_populates="users", lazy="raise")

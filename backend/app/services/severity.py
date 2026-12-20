@@ -130,7 +130,7 @@ def parse_exit_code(value: str | None) -> int | None:
         return None
     try:
         parsed = int(value.strip())
-    except (ValueError, AttributeError):
+    except ValueError, AttributeError:
         return None
     # Fuori dall'intero a 32 bit della colonna `exit_code`: scartato come un valore
     # non numerico, altrimenti l'INSERT fallisce e la richiesta risponde 500.
@@ -150,7 +150,7 @@ def parse_phase(value: str | None) -> NotificationPhase | None:
         return None
     try:
         return NotificationPhase(value.strip().lower())
-    except (ValueError, AttributeError):
+    except ValueError, AttributeError:
         return None
 
 
@@ -170,7 +170,7 @@ def parse_duration_ms(value: str | None) -> int | None:
         return None
     try:
         parsed = int(value.strip())
-    except (ValueError, AttributeError):
+    except ValueError, AttributeError:
         return None
     # Oltre il BIGINT della colonna `duration_ms` l'INSERT fallirebbe: scartato.
     return parsed if 0 <= parsed <= _INT64_MAX else None

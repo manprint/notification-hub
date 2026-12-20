@@ -104,7 +104,7 @@ class MarkStatusIn(BaseModel):
     verified: bool | None = None
 
     @model_validator(mode="after")
-    def _requires_at_least_one(self) -> "MarkStatusIn":
+    def _requires_at_least_one(self) -> MarkStatusIn:
         if self.status is None and self.verified is None:
             raise ValueError("at least one of 'status' or 'verified' is required")
         return self

@@ -24,7 +24,7 @@ Fuori scope per la v1: app mobile, notifiche push native, canali outbound divers
 
 | Area | Decisione |
 |---|---|
-| Backend | Python 3.12 + FastAPI, SQLAlchemy 2.0 (async), Pydantic v2, Alembic |
+| Backend | Python 3.14 + FastAPI, SQLAlchemy 2.0 (async), Pydantic v2, Alembic |
 | Frontend | React + TypeScript + Vite (SPA separata) |
 | Database | PostgreSQL 16 |
 | Object storage | **MinIO** (S3-compatible) — payload di ingestion oltre 1MB salvati su bucket, in tabella resta solo il riferimento |

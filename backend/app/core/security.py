@@ -40,7 +40,7 @@ def verify_password(password: str, hash_value: str) -> bool:
     try:
         _ph.verify(hash_value, password)
         return True
-    except (VerifyMismatchError, InvalidHashError, VerificationError):
+    except VerifyMismatchError, InvalidHashError, VerificationError:
         return False
 
 

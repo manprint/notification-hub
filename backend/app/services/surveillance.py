@@ -66,7 +66,7 @@ class ExpectedSchedule:
         return self.cron is not None
 
 
-def schedule_from_receiver(receiver: "Receiver") -> ExpectedSchedule | None:
+def schedule_from_receiver(receiver: Receiver) -> ExpectedSchedule | None:
     """La politica del receiver, o None se la sorveglianza e' spenta.
 
     `missing_severity` e' il discriminante: il CHECK della migrazione 0012
@@ -189,7 +189,7 @@ def is_missing(schedule: ExpectedSchedule, *, reference: datetime, now: datetime
     return now > alert_deadline(schedule, reference=reference)
 
 
-def reference_instant(receiver: "Receiver") -> datetime | None:
+def reference_instant(receiver: Receiver) -> datetime | None:
     """Da quando si conta l'attesa.
 
     Il piu' recente fra l'ultimo invio vero e il momento in cui la sorveglianza

@@ -36,8 +36,8 @@ containerizzato: 22/22 assert, exit 0.
 
 - Docker e Docker Compose v2
 - GNU Make
-- Python 3.12 per eseguire la suite di test dall'host
-- Node.js 22 per lavorare sul frontend dall'host
+- Python 3.14 per eseguire la suite di test dall'host
+- Node.js 24 per lavorare sul frontend dall'host
 
 ## Avvio
 

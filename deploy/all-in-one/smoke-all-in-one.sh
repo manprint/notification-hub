@@ -79,7 +79,7 @@ docker network create "$NETWORK" >/dev/null
 docker run -d --name "$MOCK" --network "$NETWORK" \
     -p "127.0.0.1:${MOCK_PORT}:8899" \
     -v "${REPO_ROOT}/scripts:/scripts:ro" \
-    python:3.12-slim python /scripts/mock_webhook.py >/dev/null
+    python:3.14-slim python /scripts/mock_webhook.py >/dev/null
 
 # mock-webhook e' l'unico host verso cui questo test invia webhook reali: deve
 # stare nella allowlist letta dall'applicazione dentro al container.

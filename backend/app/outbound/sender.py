@@ -49,7 +49,7 @@ def parse_retry_after(value: str | None, *, now: datetime | None = None) -> int:
             reference = now or datetime.now(UTC)
             seconds = int((target - reference).total_seconds())
             return min(max(1, seconds), MAX_RETRY_AFTER_SECONDS)
-        except (TypeError, ValueError, OverflowError):
+        except TypeError, ValueError, OverflowError:
             return 60
 
 

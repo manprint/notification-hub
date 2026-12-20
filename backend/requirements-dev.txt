@@ -1,11 +1,11 @@
 -r requirements.txt
-pytest~=9.1.1
-pytest-asyncio~=1.4.0
-pytest-cov~=6.3.0
+pytest~=9.2.0
+pytest-asyncio~=1.5.0
+pytest-cov~=7.1.0
 respx~=0.23.1
 freezegun~=1.5.5
-ruff~=0.17.2
-mypy~=2.4.0
+ruff~=0.17.8
+mypy~=2.5.0
 # croniter non spedisce annotazioni: senza gli stub mypy si fermerebbe
 # sull'import in app/services/surveillance.py.
-types-croniter~=6.2.4
+types-croniter~=8.0.0

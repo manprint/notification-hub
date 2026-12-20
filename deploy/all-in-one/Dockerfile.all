@@ -3,9 +3,9 @@
 # Un solo container con tutto lo stack di produzione: PostgreSQL, Redis, MinIO,
 # API, worker Celery, beat Celery, nginx con la SPA gia buildata.
 #
-# Base: Debian 13 "trixie". L'immagine python:3.12-slim-trixie E' Debian 13 con
-# in piu' l'interprete 3.12 in /usr/local, la versione su cui il backend e'
-# sviluppato e testato (ruff target py312, mypy python_version 3.12). Usare il
+# Base: Debian 13 "trixie". L'immagine python:3.14-slim-trixie E' Debian 13 con
+# in piu' l'interprete 3.14 in /usr/local, la versione su cui il backend e'
+# sviluppato e testato (ruff target py314, mypy python_version 3.14). Usare il
 # python3.13 di Debian significherebbe girare su un interprete mai testato.
 #
 # Build: dal Makefile in radice, `make all-in-one-build`.
@@ -15,8 +15,8 @@
 
 # syntax=docker/dockerfile:1.7
 
-ARG BASE_IMAGE=python:3.12-slim-trixie
-ARG NODE_IMAGE=node:22-trixie-slim
+ARG BASE_IMAGE=python:3.14-slim-trixie
+ARG NODE_IMAGE=node:24-trixie-slim
 
 # ---------------------------------------------------------------------------
 # 1. build della SPA

@@ -36,7 +36,7 @@ def jsonable_validation_errors(errors: Sequence[Any]) -> list[dict[str, Any]]:
     def coerce(value: Any) -> Any:
         try:
             json.dumps(value)
-        except (TypeError, ValueError):
+        except TypeError, ValueError:
             return str(value)
         return value
 

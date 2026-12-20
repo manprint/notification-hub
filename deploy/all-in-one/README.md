@@ -12,11 +12,11 @@ Compose. Per sviluppo e per installazioni con componenti separate resta valido i
 
 | Componente | Versione | Note |
 |---|---|---|
-| Debian | 13 "trixie" | base `python:3.12-slim-trixie`, che e' Debian 13 con Python 3.12 in `/usr/local` |
+| Debian | 13 "trixie" | base `python:3.14-slim-trixie`, che e' Debian 13 con Python 3.14 in `/usr/local` |
 | PostgreSQL | 17 (pacchetto Debian) | cluster in `/data/postgres`, in ascolto solo su `127.0.0.1` |
 | Redis | 8 (pacchetto Debian) | broker Celery, rate limit, idempotenza; AOF in `/data/redis` |
 | MinIO | RELEASE.2025-09-07 | storage S3 dei payload in `/data/minio`, piu' il client `mc` |
-| Python | 3.12 | la versione su cui il backend e' sviluppato e testato |
+| Python | 3.14 | la versione su cui il backend e' sviluppato e testato |
 | nginx | 1.26 | unico ingresso pubblico, porta 80 |
 | supervisord | 4.3.0 | orchestrazione dei processi interni |
 

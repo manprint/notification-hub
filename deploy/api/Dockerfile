@@ -1,6 +1,6 @@
 # Stadio di build: compilatore e header libpq servono solo se una dipendenza va compilata
 # (google-re2 ha un sdist come ripiego). L'immagine finale non li contiene.
-FROM python:3.12-slim AS builder
+FROM python:3.14-slim AS builder
 
 WORKDIR /app
 
@@ -15,7 +15,7 @@ ENV PATH="/opt/venv/bin:$PATH"
 COPY backend/requirements.txt backend/requirements.txt
 RUN pip install --no-cache-dir -r backend/requirements.txt
 
-FROM python:3.12-slim
+FROM python:3.14-slim
 
 WORKDIR /app
 

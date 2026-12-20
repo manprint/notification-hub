@@ -1,6 +1,6 @@
 [tool.ruff]
 line-length = 100
-target-version = "py312"
+target-version = "py314"
 src = ["."]
 
 [tool.ruff.lint]
@@ -11,7 +11,7 @@ ignore = ["S101"]
 "tests/*" = ["S105", "S106"]
 
 [tool.mypy]
-python_version = "3.12"
+python_version = "3.14"
 packages = ["app"]
 strict_optional = true
 warn_unused_ignores = true

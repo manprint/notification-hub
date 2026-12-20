@@ -24,4 +24,4 @@ class Tenant(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     audit_retention_days: Mapped[int | None] = mapped_column(nullable=True, default=365)
     status: Mapped[TenantStatus] = mapped_column(tenant_status_type, nullable=False)
 
-    users: Mapped[list["User"]] = relationship(back_populates="tenant", lazy="raise")
+    users: Mapped[list[User]] = relationship(back_populates="tenant", lazy="raise")

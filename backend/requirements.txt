@@ -1,19 +1,19 @@
-fastapi~=0.161.1
-uvicorn[standard]~=0.54.0
-gunicorn~=26.2.0
-sqlalchemy[asyncio]~=2.1.6
+fastapi~=0.168.3
+uvicorn[standard]~=0.58.0
+gunicorn~=27.0.1
+sqlalchemy[asyncio]~=2.1.10
 asyncpg~=0.32.0
-psycopg[binary]~=3.3.6
+psycopg[binary]~=3.3.10
 alembic~=1.20.1
-pydantic~=2.14.1
-pydantic-settings~=2.16.1
-email-validator~=2.3.0
-python-multipart~=0.0.32
+pydantic~=2.14.4
+pydantic-settings~=2.16.4
+email-validator~=2.4.0
+python-multipart~=0.0.37
 argon2-cffi~=25.1.0
 pyjwt~=2.15.1
-cryptography~=50.0
-redis~=6.4.0
-celery[redis]~=5.6.3
+cryptography~=51.0
+redis~=8.2.1
+celery[redis]~=5.7.0
 # Le coppie aioboto3/aiobotocore e boto3/botocore hanno intervalli stretti.
 # Tenere i vincoli allineati evita minuti di backtracking di pip durante le build.
 boto3~=1.40.61
@@ -21,8 +21,8 @@ aioboto3~=15.5.0
 google-re2~=1.1
 # Espressioni cron dell'attesa dei receiver (sorveglianza delle notifiche
 # mancanti): la stessa riga che sta nel crontab, valutata lato server.
-croniter~=6.2.4
-httpx~=0.28.1
+croniter~=8.0.0
+httpx~=0.29.0
 structlog~=26.1.0
-prometheus-client~=0.26.0
-click~=8.5.0
+prometheus-client~=0.27.0
+click~=8.5.1

@@ -33,7 +33,7 @@ services:
     restart: unless-stopped
 
   redis:
-    image: redis:7-alpine
+    image: redis:8-alpine
     command: ["redis-server", "--save", "60", "1", "--appendonly", "no"]
     volumes:
       - redisdata:/data
@@ -132,7 +132,7 @@ services:
     volumes:
       - metricsdata:/var/lib/notifyhub/metrics
     healthcheck:
-      # curl non e presente in python:3.12-slim, si usa l'interprete.
+      # curl non e presente in python:3.14-slim, si usa l'interprete.
       test:
         - CMD
         - python
@@ -203,7 +203,7 @@ services:
 
   mock-webhook:
     profiles: ["smoke"]
-    image: python:3.12-slim
+    image: python:3.14-slim
     command: ["python", "/scripts/mock_webhook.py"]
     ports:
       # lo smoke test interroga /_received da host, l'API lo raggiunge come mock-webhook:8899
