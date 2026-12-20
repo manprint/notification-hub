@@ -359,9 +359,12 @@ describe("AuditNotificationStatusPage", () => {
       expect(await screen.findByText("mario@acme.test")).toBeInTheDocument();
       const [anno, mese, data] = giorno.split("-").map(Number);
       const fine = new Date(anno, mese - 1, data, 23, 59, 59, 999).getTime();
+      // Le due modifiche partono come richieste separate (solo "Da", poi "Da" e
+      // "A") e l'ordine d'arrivo al server non e' garantito: si cerca quella con
+      // entrambi gli estremi, non l'ultima.
       await waitFor(() => {
-        const ultima = richieste[richieste.length - 1];
-        expect(new Date(ultima.get("to") as string).getTime()).toBe(fine);
+        const completa = richieste.find((r) => r.has("from") && r.has("to"));
+        expect(new Date(completa?.get("to") as string).getTime()).toBe(fine);
       });
 
       await user.click(screen.getByRole("button", { name: "Esporta CSV" }));

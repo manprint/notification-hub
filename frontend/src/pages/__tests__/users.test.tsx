@@ -442,7 +442,7 @@ describe("UsersPage", () => {
     renderWithProviders(<UsersPage />);
 
     const gruppo = await screen.findByRole("group", { name: /Gruppi di receiver da gestire/ });
-    expect(within(gruppo).getByRole("checkbox", { name: "Server Produzione" })).toBeInTheDocument();
+    expect(await within(gruppo).findByRole("checkbox", { name: "Server Produzione" })).toBeInTheDocument();
   });
 
   it("il campo password del modulo di creazione non ripete l'etichetta come segnaposto", async () => {

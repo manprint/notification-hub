@@ -32,7 +32,11 @@ async def _pool_di_engine_app_pulito():
 
 async def _attendi_richiesta_bloccata(richiesta: asyncio.Task) -> None:
     """Aspetta che una richiesta concorrente resti in attesa su un lock non concesso."""
-    async with engine_app.connect() as osservatore:
+    async with engine_app.connect() as connessione:
+        # AUTOCOMMIT: dentro una transazione pg_stat_activity e' una fotografia presa
+        # alla prima lettura (stats_fetch_consistency = cache) e ogni giro rileggerebbe
+        # la stessa. Se la prima lettura precede il blocco, il lock non comparirebbe mai.
+        osservatore = await connessione.execution_options(isolation_level="AUTOCOMMIT")
         for _ in range(ATTESA_MAX_ITERAZIONI):
             if richiesta.done():
                 # Terminata senza mai bloccarsi: il messaggio dice con che esito.
