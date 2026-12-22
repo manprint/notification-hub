@@ -61,13 +61,14 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 invitations_router = APIRouter(prefix="/invitations", tags=["auth"])
 
 
-@router.post("/register", status_code=201)
-async def register(body: RegisterIn) -> dict:
-    """Crea Tenant + primo utente owner. Disabilitato di default (spec 10.2):
-    un'istanza self-hosted esposta su internet con registrazione aperta si
-    riempie di tenant spazzatura."""
-    settings = get_settings()
-    if not settings.allow_public_registration:
+def _require_public_registration() -> None:
+    """Rifiuta /register se la registrazione pubblica e spenta (default, spec 10.2):
+    un'istanza esposta su internet si riempirebbe di tenant spazzatura.
+
+    Dipendenza e non controllo nell'handler: cosi gira prima della validazione del
+    body, e un body vuoto riceve 403 invece di un 422 che fa sembrare aperta la rotta.
+    """
+    if not get_settings().allow_public_registration:
         raise Problem(
             status=403,
             type=PROBLEM_TYPES["forbidden"],
@@ -75,6 +76,10 @@ async def register(body: RegisterIn) -> dict:
             detail="Public registration is disabled. Use the bootstrap CLI.",
         )
 
+
+@router.post("/register", status_code=201, dependencies=[Depends(_require_public_registration)])
+async def register(body: RegisterIn) -> dict:
+    """Crea Tenant + primo utente owner."""
     existing = await find_user_by_email(body.email)
     if existing is not None:
         raise Problem(

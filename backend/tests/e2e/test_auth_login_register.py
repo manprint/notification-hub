@@ -133,3 +133,18 @@ async def test_registrazione_con_email_gia_presa_non_lascia_tenant_orfano(
     async with async_session_factory_app() as session:
         rimasti = (await session.execute(select(Tenant).where(Tenant.name == nome))).scalars()
         assert list(rimasti) == []
+
+
+@pytest.mark.e2e
+@pytest.mark.parametrize("body", [{}, {"email": "non-una-email"}])
+async def test_registrazione_chiusa_risponde_403_anche_con_body_non_valido(
+    api_client, monkeypatch, body
+):
+    # Un 422 qui farebbe sembrare la registrazione aperta a chi sonda l'endpoint.
+    monkeypatch.setattr(
+        auth_module,
+        "get_settings",
+        lambda: SimpleNamespace(allow_public_registration=False),
+    )
+    resp = await api_client.post("/api/v1/auth/register", json=body)
+    assert resp.status_code == 403
